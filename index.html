@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>学校に行きたくないと言う子の親の声かけタイプ診断</title>
+<style>
+  :root{
+    --orange:#ff8a1f;
+    --orange-d:#e06a00;
+    --yellow:#ffd23f;
+    --yellow-l:#fff3c4;
+    --cream:#fffaf0;
+    --ink:#4a2f12;
+    --ink-s:#8a6a45;
+    --white:#ffffff;
+    --shadow:0 6px 0 rgba(224,106,0,.25);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, var(--yellow) 0 70px, transparent 71px),
+      radial-gradient(circle at 92% 22%, #ffb866 0 46px, transparent 47px),
+      radial-gradient(circle at 8% 88%, #ffb866 0 54px, transparent 55px),
+      radial-gradient(circle at 96% 92%, var(--yellow) 0 80px, transparent 81px),
+      var(--cream);
+    background-attachment:fixed;
+    min-height:100vh;min-height:100dvh;
+    line-height:1.7;
+    -webkit-text-size-adjust:100%;
+  }
+  #app{
+    max-width:480px;margin:0 auto;
+    min-height:100vh;min-height:100dvh;
+    padding:max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;
+  }
+  .screen{display:none;flex:1;flex-direction:column}
+  .screen.active{display:flex;animation:slideIn .35s ease both}
+  @keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:block;width:100%;
+    border:none;border-radius:18px;
+    font:inherit;font-weight:800;font-size:1.05rem;
+    padding:18px 16px;
+    cursor:pointer;
+    text-align:center;text-decoration:none;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(224,106,0,.25)!important}
+  .btn-main{background:var(--orange);color:#fff;box-shadow:var(--shadow);font-size:1.2rem;padding:20px 16px}
+  .btn-x{background:#1b1b1b;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+  .btn-note{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 rgba(74,47,18,.2)}
+  .btn-sub{background:transparent;color:var(--ink-s);font-weight:700;font-size:.95rem;padding:14px;text-decoration:underline}
+
+  /* ---------- intro ---------- */
+  .intro{justify-content:center;text-align:center;gap:18px}
+  .badge{
+    align-self:center;background:var(--yellow);color:var(--ink);
+    font-weight:800;font-size:.85rem;padding:6px 16px;border-radius:999px;
+    box-shadow:0 3px 0 rgba(224,106,0,.25);
+  }
+  .intro h1{font-size:2.1rem;line-height:1.3;margin:0;color:var(--orange-d);letter-spacing:.02em}
+  .intro h1 span{display:block;font-size:1.05rem;color:var(--ink);margin-bottom:6px}
+  .intro .hero{font-size:5rem;line-height:1;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+  .intro p{margin:0;font-size:1rem;color:var(--ink)}
+  .intro .meta{font-size:.85rem;color:var(--ink-s)}
+
+  /* ---------- question ---------- */
+  .progress-wrap{margin-bottom:22px}
+  .progress-label{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;color:var(--orange-d);margin-bottom:6px}
+  .progress{height:14px;background:var(--yellow-l);border-radius:999px;overflow:hidden;border:2px solid var(--yellow)}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:999px;transition:width .4s ease}
+  .q-card{
+    background:var(--white);border-radius:24px;padding:22px 20px;
+    box-shadow:var(--shadow);border:3px solid var(--yellow);
+    margin-bottom:20px;
+  }
+  .q-num{display:inline-block;background:var(--orange);color:#fff;font-weight:800;border-radius:999px;padding:2px 14px;font-size:.85rem;margin-bottom:8px}
+  .q-text{font-size:1.2rem;font-weight:800;line-height:1.55;margin:0}
+  .q-sub{font-size:.88rem;color:var(--ink-s);margin:8px 0 0}
+  .choices{display:flex;flex-direction:column;gap:12px}
+  .choice{
+    background:var(--white);color:var(--ink);
+    border:3px solid var(--yellow);border-radius:18px;
+    font:inherit;font-weight:700;font-size:1rem;line-height:1.5;
+    text-align:left;padding:16px 16px;min-height:62px;
+    box-shadow:0 5px 0 rgba(255,210,63,.7);
+    cursor:pointer;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .choice:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(255,210,63,.7)}
+  .choice.picked{background:var(--orange);border-color:var(--orange-d);color:#fff}
+
+  /* ---------- result ---------- */
+  .result{text-align:center;position:relative}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:.95;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  .r-head{font-weight:800;color:var(--ink-s);font-size:.95rem;margin:4px 0 6px;opacity:0;animation:fadeUp .5s .1s ease forwards}
+  .r-emoji{font-size:5.4rem;line-height:1.1;opacity:0;animation:pop .8s .25s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes pop{0%{opacity:0;transform:scale(.1) rotate(-30deg)}100%{opacity:1;transform:none}}
+  .r-name{font-size:1.75rem;font-weight:900;color:var(--orange-d);margin:6px 0 4px;line-height:1.3;opacity:0;animation:fadeUp .5s .6s ease forwards}
+  .r-catch{display:inline-block;background:var(--yellow);padding:4px 16px;border-radius:999px;font-weight:800;font-size:.95rem;margin-bottom:16px;opacity:0;animation:fadeUp .5s .8s ease forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--white);border-radius:22px;padding:18px 18px;margin-bottom:14px;text-align:left;
+    box-shadow:var(--shadow);border:3px solid var(--yellow);
+    opacity:0;animation:fadeUp .55s ease forwards;
+  }
+  .card h3{margin:0 0 6px;font-size:1rem;color:var(--orange-d);display:flex;align-items:center;gap:6px}
+  .card p{margin:0;font-size:.97rem}
+  .card .say{
+    background:var(--yellow-l);border-left:6px solid var(--orange);
+    border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:800;
+  }
+  .d1{animation-delay:1s}.d2{animation-delay:1.25s}.d3{animation-delay:1.5s}.d4{animation-delay:1.75s}
+
+  .bars{display:flex;flex-direction:column;gap:10px}
+  .bar-row{display:grid;grid-template-columns:7.2em 1fr 2.6em;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+  .bar-row .track{height:14px;background:var(--yellow-l);border-radius:999px;overflow:hidden}
+  .bar-row .fill{display:block;height:100%;width:0;background:#ffc27a;border-radius:999px;transition:width 1s .2s cubic-bezier(.2,.8,.2,1)}
+  .bar-row.me .fill{background:var(--orange)}
+  .bar-row .pct{text-align:right;color:var(--ink-s)}
+
+  .cta-lead{margin:20px 0 12px;font-weight:800;opacity:0;animation:fadeUp .5s 2s ease forwards}
+  .cta-wrap{display:flex;flex-direction:column;gap:14px;opacity:0;animation:fadeUp .5s 2.2s ease forwards}
+  .note{font-size:.75rem;color:var(--ink-s);margin:18px 0 0;line-height:1.6}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+    .confetti{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== イントロ ===== -->
+  <section class="screen intro active" id="s-intro">
+    <div class="badge">6問・約1分</div>
+    <div class="hero">💬</div>
+    <h1><span>学校に行きたくないと言っている子に、<br>あなたの「最初の一言」はどう届いてる？</span>親の声かけ<br>タイプ診断</h1>
+    <p>学校に行きたくないと言っている子との<br>ふだんの一言から、声かけのクセと、<br>次に試せる「ひと言」がわかるよ。</p>
+    <button class="btn btn-main" id="startBtn">診断スタート！</button>
+    <div class="meta">正解も不正解もないから、直感でタップしてね</div>
+  </section>
+
+  <!-- ===== 質問 ===== -->
+  <section class="screen" id="s-quiz">
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="qLabel">Q1</span><span id="qTotal">/ 6</span></div>
+      <div class="progress"><i id="bar"></i></div>
+    </div>
+    <div class="q-card">
+      <span class="q-num" id="qNum">Q1</span>
+      <p class="q-text" id="qText"></p>
+      <p class="q-sub" id="qSub"></p>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section class="screen result" id="s-result">
+    <div class="confetti" id="confetti"></div>
+    <div class="r-head">あなたの声かけタイプは…</div>
+    <div class="r-emoji" id="rEmoji"></div>
+    <div class="r-name" id="rName"></div>
+    <div class="r-catch" id="rCatch"></div>
+
+    <div class="card d1">
+      <h3>📖 あなたはこんなタイプ</h3>
+      <p id="rDesc"></p>
+    </div>
+    <div class="card d2">
+      <h3>✨ いいところ</h3>
+      <p id="rGood"></p>
+    </div>
+    <div class="card d3">
+      <h3>🔑 次に試したいこと</h3>
+      <p id="rAdvice"></p>
+      <div class="say" id="rSay"></div>
+    </div>
+    <div class="card d4">
+      <h3>📊 あなたの声かけ傾向</h3>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <p class="cta-lead">この診断の「次の一言」の続きは、こちらで書いているよ</p>
+    <div class="cta-wrap">
+      <a class="btn btn-x" id="btnX" target="_blank" rel="noopener">Xで毎日のヒントを見る</a>
+      <a class="btn btn-note" id="btnNote" target="_blank" rel="noopener">noteで詳しく読む</a>
+      <button class="btn btn-sub" id="retryBtn">もう一度診断する</button>
+    </div>
+    <p class="note">※これは楽しむための簡易診断です。お子さんやご家庭の状態を診断・判定するものではありません。どのタイプにも良さがあります。</p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 設定（ここだけ書き換えればOK） ===== */
+  var X_URL    = "https://x.com/tennissun3";  // XのURL
+  var NOTE_URL = "";                           // noteのURL（空欄ならボタンは非表示）
+
+  /* ===== タイプ定義 ===== */
+  var TYPES = {
+    A:{
+      emoji:"🔍", name:"質問ファーストタイプ", catchcopy:"知りたい気持ちが先に出る人",
+      desc:"子どもの様子がいつもと違うと、気になって「どうしたの？」「何かあった？」がすぐ出るタイプ。子どもを大事に思っているからこそ、言葉が先に動くんだよね。ただ、子どもはまだ答えを用意できていないことが多くて、質問がだんだん「問い詰められてる」に聞こえてしまうことがあるよ。",
+      good:"子どもへの関心がとても強くて、変化にすぐ気づけるところ。この「気づく力」はそのまま武器になるよ。",
+      advice:"コツは「観察が先、質問は後」。最初の一言を質問にしないで、気づいたことはメモってみて。声をかけるのは、子どもの集中がふっと途切れた瞬間。距離も、いつもより少し遠めがちょうどいいよ。",
+      say:"「それ、面白そうだね」（質問はつけない）"
+    },
+    B:{
+      emoji:"📏", name:"正論まっすぐタイプ", catchcopy:"正しいことをちゃんと伝える人",
+      desc:"間違ったことを言っているわけじゃない。むしろ、子どもの将来を考えているから、ちゃんと伝えたくなるタイプだよ。ただ、正論は正しいほど、子どもの逃げ場がなくなってしまうんだよね。中身は合っているのに、届く前に心のシャッターが下りてしまうことがあるよ。",
+      good:"筋が通っていて、ブレないところ。子どもにとって「軸がある大人」は、実はとても大きな安心になるよ。",
+      advice:"正論は、言い方で通る。言う前に、相手の「良い方」を本気で認める一言をひとつ入れてみて。お世辞じゃなくて、ほんとうにそう思うことでOK。そのあとの話の入り方が、ぜんぜん変わるよ。",
+      say:"「そこまで考えてるの、すごいね。ひとつだけ言ってもいい？」"
+    },
+    C:{
+      emoji:"🧭", name:"先回りサポートタイプ", catchcopy:"困らせたくなくて先に動く人",
+      desc:"子どもが困る前に、道を整えてあげられるタイプ。時間もルールも段取りも、さっと用意できちゃうんだよね。助かる反面、子どもが「自分で決める」「自分が頼られる」場面が少なくなりやすいのが、ちょっと惜しいところだよ。",
+      good:"行動が早くて、面倒見がいいところ。子どもに「見捨てられない」安心感をちゃんと渡せているよ。",
+      advice:"たまに、あえて「わからないふり」で頼る側に回ってみて。子どもが教えてくれたら、「スゲ〜、よくわかるね」と本気で言うだけ。大人が少し下に立つと、子どもは自分から話してくれるようになるよ。",
+      say:"「これ、わからないんだよね。ちょっと教えてくれない？」"
+    },
+    D:{
+      emoji:"🌱", name:"そっと見守りタイプ", catchcopy:"追い詰めない、やさしい人",
+      desc:"子どもの気持ちを尊重して、無理に踏み込まずにそっとしておけるタイプ。追い詰めない力は、実はとても大きな強みだよ。ただ、声が少ないと「関心ないのかな」と子どもに届いてしまうこともあって、そこだけが少しもったいないんだ。",
+      good:"急かさず、待てるところ。子どもが安心して過ごせる空気を、ちゃんとつくれているよ。",
+      advice:"見守りに、短い一言だけ足してみて。おすすめは、その場の「小さなありがとう」。子どもが何かしてくれた瞬間に、短く伝えるだけでいいよ。照れ笑いが出たら、もう効いている合図。",
+      say:"「ありがとう、助かった。さすがだね〜」"
+    }
+  };
+  var ORDER = ["A","B","C","D"];
+
+  /* ===== 質問（6問）：選択肢 t は 各タイプに対応 ===== */
+  var QUESTIONS = [
+    { q:"子どもが帰ってきて、いつもより元気がなさそう。最初に出る言葉は？",
+      s:"いちばん近いものをタップしてね",
+      c:[
+        {t:"A", text:"「どうしたの？何かあった？」"},
+        {t:"B", text:"「疲れてるなら、今日は早く寝なさいね」"},
+        {t:"C", text:"「お風呂わいてるよ、ご飯は何がいい？」"},
+        {t:"D", text:"何も言わず、そっとおやつを置いておく"}
+      ]},
+    { q:"子どもがゲームに夢中になっている。どう声をかける？",
+      s:"",
+      c:[
+        {t:"A", text:"「何のゲーム？誰とやってるの？」"},
+        {t:"B", text:"「ゲームばっかりしてると、目が悪くなるよ」"},
+        {t:"C", text:"「時間を決めようか。1日1時間にしよう」"},
+        {t:"D", text:"邪魔しないように、そっとしておく"}
+      ]},
+    { q:"話しかけたら、子どもが「別に」と返してきた。どうする？",
+      s:"",
+      c:[
+        {t:"A", text:"「別にって何？ちゃんと話して」"},
+        {t:"B", text:"「別にじゃ伝わらないよ。言わなきゃわからないでしょ」"},
+        {t:"C", text:"「そっか、じゃあこっちで考えておくね」"},
+        {t:"D", text:"「そっか」とだけ言って、その場を離れる"}
+      ]},
+    { q:"テストの点数が思ったより悪かった子ども。最初の一言は？",
+      s:"",
+      c:[
+        {t:"A", text:"「どこがわからなかったの？なんで間違えたの？」"},
+        {t:"B", text:"「次は見直しをしっかりね。ここが課題だよ」"},
+        {t:"C", text:"「今度から一緒に勉強しよう。先生にも聞いておくね」"},
+        {t:"D", text:"点数には触れず、いつも通りに過ごす"}
+      ]},
+    { q:"朝、子どもが「学校に行きたくない」と言った。まず出る言葉は？",
+      s:"",
+      c:[
+        {t:"A", text:"「何があったの？誰かに何か言われた？」"},
+        {t:"B", text:"「行かないと勉強が遅れるよ。みんな行ってるでしょ」"},
+        {t:"C", text:"「わかった。学校には連絡しておくね」"},
+        {t:"D", text:"「そっか」と言って、しばらく何も聞かずにそっとする"}
+      ]},
+    { q:"子どもが、皿洗いを手伝ってくれた。どう返す？",
+      s:"",
+      c:[
+        {t:"A", text:"「ありがとう！どうやったの？誰に教わったの？」"},
+        {t:"B", text:"「ありがとう。次はこうするともっといいよ」"},
+        {t:"C", text:"「ありがとう、あとはママがやるからいいよ」"},
+        {t:"D", text:"口には出さないけど、心の中で「助かった」と思う"}
+      ]}
+  ];
+
+  /* ===== DOM ===== */
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { intro:$("s-intro"), quiz:$("s-quiz"), result:$("s-result") };
+
+  var idx = 0, answers = [], locked = false;
+
+  function show(name){
+    for (var k in screens){ screens[k].classList.remove("active"); }
+    void screens[name].offsetWidth; // アニメ再起動
+    screens[name].classList.add("active");
+    window.scrollTo(0,0);
+  }
+
+  /* ===== 選択肢のシャッフル（毎回ランダム） ===== */
+  function shuffle(a){
+    for (var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ===== 質問表示 ===== */
+  function renderQ(){
+    var Q = QUESTIONS[idx];
+    locked = false;
+    $("qLabel").textContent = "Q" + (idx+1);
+    $("qTotal").textContent = "/ " + QUESTIONS.length;
+    $("qNum").textContent   = "Q" + (idx+1);
+    $("qText").textContent  = Q.q;
+    $("qSub").textContent   = Q.s || "";
+    $("qSub").style.display = Q.s ? "block" : "none";
+    $("bar").style.width    = (idx / QUESTIONS.length * 100) + "%";
+
+    var box = $("choices");
+    box.innerHTML = "";
+    shuffle(Q.c.slice()).forEach(function(ch){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      b.textContent = ch.text;
+      b.addEventListener("click", function(){ pick(b, ch.t); });
+      box.appendChild(b);
+    });
+
+    // 画面アニメ再生
+    screens.quiz.classList.remove("active");
+    void screens.quiz.offsetWidth;
+    screens.quiz.classList.add("active");
+    window.scrollTo(0,0);
+  }
+
+  function pick(btn, type){
+    if (locked) return;
+    locked = true;
+    btn.classList.add("picked");
+    answers.push(type);
+    $("bar").style.width = ((idx+1) / QUESTIONS.length * 100) + "%";
+    setTimeout(function(){
+      idx++;
+      if (idx < QUESTIONS.length){ renderQ(); }
+      else { showResult(); }
+    }, 320);
+  }
+
+  /* ===== 判定 ===== */
+  function judge(){
+    var score = {A:0,B:0,C:0,D:0}, first = {};
+    answers.forEach(function(t,i){
+      score[t]++;
+      if (first[t] === undefined) first[t] = i;
+    });
+    var best = null;
+    ORDER.forEach(function(t){
+      if (score[t] === 0) return;
+      if (best === null || score[t] > score[best] ||
+          (score[t] === score[best] && first[t] < first[best])) { best = t; }
+    });
+    return { score:score, best:best };
+  }
+
+  /* ===== 結果表示 ===== */
+  function showResult(){
+    var r = judge(), T = TYPES[r.best];
+    $("rEmoji").textContent  = T.emoji;
+    $("rName").textContent   = T.name;
+    $("rCatch").textContent  = T.catchcopy;
+    $("rDesc").textContent   = T.desc;
+    $("rGood").textContent   = T.good;
+    $("rAdvice").textContent = T.advice;
+    $("rSay").textContent    = T.say;
+
+    // バー
+    var bars = $("bars");
+    bars.innerHTML = "";
+    var total = answers.length, fills = [];
+    ORDER.forEach(function(t){
+      var pct = Math.round(r.score[t] / total * 100);
+      var row = document.createElement("div");
+      row.className = "bar-row" + (t === r.best ? " me" : "");
+      row.innerHTML = '<span></span><span class="track"><i class="fill"></i></span><span class="pct"></span>';
+      row.children[0].textContent = TYPES[t].emoji + " " + TYPES[t].name.replace("タイプ","");
+      row.children[2].textContent = pct + "%";
+      bars.appendChild(row);
+      fills.push([row.querySelector(".fill"), pct]);
+    });
+
+    // CTA
+    $("btnX").href = X_URL;
+    var n = $("btnNote");
+    if (NOTE_URL){ n.href = NOTE_URL; n.style.display = "block"; }
+    else { n.style.display = "none"; }
+
+    show("result");
+    // バーをアニメで伸ばす（カードが出るタイミングに合わせる）
+    setTimeout(function(){
+      fills.forEach(function(f){ f[0].style.width = f[1] + "%"; });
+    }, 1900);
+    confetti();
+  }
+
+  /* ===== 紙吹雪（外部ライブラリなし） ===== */
+  function confetti(){
+    var box = $("confetti");
+    box.innerHTML = "";
+    var colors = ["#ff8a1f","#ffd23f","#ffb866","#ffe58a","#e06a00"];
+    for (var i=0;i<46;i++){
+      var p = document.createElement("i");
+      p.style.left = (Math.random()*100) + "%";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.2 + Math.random()*2.2) + "s";
+      p.style.animationDelay = (Math.random()*0.8) + "s";
+      p.style.transform = "rotate(" + (Math.random()*360) + "deg)";
+      box.appendChild(p);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 6000);
+  }
+
+  /* ===== イベント ===== */
+  $("startBtn").addEventListener("click", function(){
+    idx = 0; answers = [];
+    show("quiz");
+    renderQ();
+  });
+  $("retryBtn").addEventListener("click", function(){
+    idx = 0; answers = [];
+    show("intro");
+  });
+})();
+</script>
+</body>
+</html>
