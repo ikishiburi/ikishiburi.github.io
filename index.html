@@ -135,6 +135,90 @@
   .cta-wrap{display:flex;flex-direction:column;gap:14px;opacity:0;animation:fadeUp .5s 2.2s ease forwards}
   .note{font-size:.75rem;color:var(--ink-s);margin:18px 0 0;line-height:1.6}
 
+  /* ---------- top page ---------- */
+  .hub{justify-content:center;text-align:center;gap:14px}
+  .hub h1{font-size:1.7rem;line-height:1.35;margin:0;color:var(--orange-d)}
+  .hub .lead{margin:0;font-size:.95rem}
+  .entries{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .entry{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);text-decoration:none;
+    background:var(--white);border:3px solid var(--yellow);border-radius:22px;padding:16px 16px;
+    box-shadow:var(--shadow);cursor:pointer;transition:transform .12s ease}
+  .entry:active{transform:translateY(4px)}
+  .entry .e-top{display:flex;align-items:center;gap:12px}
+  .entry .e-ico{font-size:2.4rem;line-height:1}
+  .entry .e-title{font-weight:900;font-size:1.1rem;line-height:1.35}
+  .entry .e-desc{font-size:.88rem;color:var(--ink-s);margin-top:6px}
+  .entry .e-meta{display:inline-block;margin-top:8px;background:var(--yellow);font-weight:800;font-size:.78rem;padding:2px 12px;border-radius:999px}
+  .entry{position:relative}
+  .entry .e-new{position:absolute;top:-12px;right:14px;background:linear-gradient(135deg,#ff4d4d,#ff8a1f);color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;padding:3px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(180,40,0,.3);transform:rotate(3deg);animation:newpulse 1.6s ease-in-out infinite}
+  @keyframes newpulse{0%,100%{transform:rotate(3deg) scale(1)}50%{transform:rotate(3deg) scale(1.1)}}
+  .entry{border-color:var(--ec1,var(--yellow));background:linear-gradient(180deg,var(--ec3,#fff) 0%,#fff 70%);box-shadow:0 6px 0 var(--ec2,rgba(224,106,0,.25))}
+  .entry .e-ico{width:56px;height:56px;border-radius:18px;background:var(--ec2);display:flex;align-items:center;justify-content:center;font-size:2rem;flex:none}
+  .entry .e-title{color:var(--ec4,var(--ec1))}
+  .entry .e-meta{background:var(--ec1);color:#fff}
+  .entry.soon{opacity:.55;cursor:default;box-shadow:none;border-style:dashed}
+  .btn-back{background:transparent;color:var(--ink-s);font-weight:700;font-size:.9rem;padding:10px;text-decoration:underline;margin-top:6px}
+/* ===== 有名人タイプ診断(#cw内だけに効く) ===== */
+#cw *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+#cw{--o:#ff8a1f;--y:#ffd23f;--bg:#fff7e6;--ink:#3a2a14;--sub:#8a6d3b;--card:#fff;--line:#ffd9a8}
+#cw{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+#cw .wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+#cw .screen{display:none;animation:cfade .4s ease}
+#cw .screen.on{display:block}
+@keyframes cfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#cw .top0{text-align:center;margin:10px 0 14px}
+#cw .badge{display:inline-block;background:var(--o);color:#fff;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+#cw h1{font-size:24px;line-height:1.45;font-weight:900;margin-bottom:8px}
+#cw .top0 p{font-size:14px;color:var(--sub);line-height:1.7}
+#cw .msg{background:#fff0d9;border:2.5px solid var(--o);border-radius:18px;padding:14px;margin:4px 0 16px;font-size:14px;line-height:1.75}
+#cw .msg b{color:var(--o)}
+#cw .note{font-size:12px;color:var(--sub);line-height:1.8;margin:12px 0 16px}
+#cw .btn{display:block;width:100%;background:var(--o);color:#fff;border:none;border-radius:16px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #c2610a;margin:8px 0}
+#cw .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c2610a}
+#cw .btn.ghost{background:#fff;color:var(--o);border:2.5px solid var(--o);box-shadow:none}
+#cw .pnum{font-weight:800;color:var(--o);font-size:13px;margin-bottom:6px}
+#cw .prog{height:10px;background:#ffe6c4;border-radius:99px;overflow:hidden;margin-bottom:16px}
+#cw .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--o));border-radius:99px;transition:width .3s}
+#cw .q{font-size:19px;font-weight:900;margin-bottom:4px}
+#cw .hint{font-size:12px;color:var(--sub);margin-bottom:12px}
+#cw .opt{display:flex;align-items:center;gap:12px;background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;font-size:15px;font-weight:700;cursor:pointer}
+#cw .opt.sel{border-color:var(--o);background:#fff0d9}
+#cw .opt.none{color:var(--sub);font-weight:600}
+#cw .box{flex:none;width:24px;height:24px;border:2.5px solid var(--o);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;background:#fff}
+#cw .opt.sel .box{background:var(--o)}
+#cw .nav{display:flex;gap:10px;margin-top:8px}
+#cw .loading{text-align:center;padding:80px 0}
+#cw .spin{font-size:54px;display:inline-block;animation:csp 1s linear infinite}
+@keyframes csp{to{transform:rotate(360deg)}}
+#cw .rh{text-align:center;margin:8px 0 16px}
+#cw .rh h2{font-size:21px;line-height:1.6;font-weight:800}
+#cw .rh h2 .nm{display:inline-block;font-size:26px;font-weight:900;color:#e8590c;background:linear-gradient(transparent 55%,#ffe27a 55%);padding:0 6px;margin:2px 0}
+#cw .rh h2 .ky{color:#e8590c}
+#cw .celeb{position:relative;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 0 #ffd9a8;animation:cpop .5s ease both}
+#cw .celeb.top{border-color:var(--o);box-shadow:0 5px 0 #ffc47a}
+@keyframes cpop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#cw .crown{position:absolute;right:12px;top:6px;font-size:30px}
+#cw .rank{font-size:12px;font-weight:800;color:var(--o)}
+#cw .cname{font-weight:900;line-height:1.3}
+#cw .cnt{display:inline-block;background:var(--o);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+#cw .cjob{font-size:12px;color:var(--sub);margin-bottom:8px}
+#cw .tap{display:none;font-size:12px;color:var(--o);font-weight:700}
+#cw .celeb.fold .tap{display:block}
+#cw .celeb.fold .story{display:none}
+#cw .story{background:#fffaf0;border-left:5px solid var(--y);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.7}
+#cw .story b{display:block;color:var(--o);font-size:13px}
+#cw .src{font-size:11px;color:var(--sub);margin-top:4px}
+#cw .src a{color:#b45309}
+#cw .conf{position:fixed;top:-30px;font-size:22px;z-index:50;pointer-events:none;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(110vh) rotate(360deg)}}
+#cw .cta{margin-top:8px}
+#cw .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,247,230,.95);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,0,0,.08);z-index:8;display:none}
+#cw .sticky.on{display:block}
+#cw .sticky .btn{margin:0;padding:12px}
+#cw .foot{font-size:11px;color:var(--sub);margin-top:24px;text-align:center}
+#cw a:has(>.btn){text-decoration:none;display:block}
+  #cw{display:none;min-height:100vh;min-height:100dvh}
+  #cw.on{display:block}
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
     .confetti{display:none}
@@ -144,13 +228,23 @@
 <body>
 <div id="app">
 
+  <!-- ===== トップページ ===== -->
+  <section class="screen hub active" id="s-top">
+    <div class="badge">天(てん)の診断</div>
+    <h1>どの診断をやってみる？</h1>
+    <p class="lead">気になるものをタップしてね。<br>どれも1分くらいで終わるよ。</p>
+    <div class="entries" id="entries"></div>
+    <div class="meta" style="font-size:.85rem;color:var(--ink-s)">診断は、これからも増えていくよ</div>
+  </section>
+
   <!-- ===== イントロ ===== -->
-  <section class="screen intro active" id="s-intro">
+  <section class="screen intro" id="s-intro">
     <div class="badge">6問・約1分</div>
     <div class="hero">💬</div>
     <h1><span>学校に行きたくないと言っている子に、<br>あなたの「最初の一言」はどう届いてる？</span>親の声かけ<br>タイプ診断</h1>
     <p>学校に行きたくないと言っている子との<br>ふだんの一言から、声かけのクセと、<br>次に試せる「ひと言」がわかるよ。</p>
     <button class="btn btn-main" id="startBtn">診断スタート！</button>
+    <button class="btn btn-back" id="toTop1">← 診断一覧にもどる</button>
     <div class="meta">正解も不正解もないから、直感でタップしてね</div>
   </section>
 
@@ -199,12 +293,378 @@
       <a class="btn btn-x" id="btnX" target="_blank" rel="noopener">Xで毎日のヒントを見る</a>
       <a class="btn btn-note" id="btnNote" target="_blank" rel="noopener">noteで詳しく読む</a>
       <button class="btn btn-sub" id="retryBtn">もう一度診断する</button>
+      <button class="btn btn-sub" id="toTop2">ほかの診断を見る</button>
     </div>
     <p class="note">※これは楽しむための簡易診断です。お子さんやご家庭の状態を診断・判定するものではありません。どのタイプにも良さがあります。</p>
   </section>
 
 </div>
 
+<div id="cw">
+<div class="wrap">
+
+<section id="c-s-start" class="screen on">
+  <div class="top0">
+    <span class="badge">天(てん)の診断</span>
+    <h1>子どもの「悪い言動」は<br>どの有名人タイプ？</h1>
+    <p>各問で一番近いものをタップするだけ。<br>選んだ言動に当てはまる有名人が出てきます。</p>
+  </div>
+  <div class="msg"><b>なぜこの診断？</b><br>子どもの悪い言動や態度の先には、たくさんの道があるよ。そして、あなたの子どもにも、この未来があるよ。有名人も子どもの頃は、同じような言動、態度だったんだ。あなたのお子さんは、どの人に近い？</div>
+  <div class="note">
+    ・質問は全部で4問。出てくる順番は毎回ランダムです。<br>
+    ・各問、一番近いものを1つだけ選びます。<br>
+    ・どれにも当てはまらないときは「この中にない」を選べばOK。<br>
+    ・結果の幼少期の話は、出どころ(記事など)が確認できたものだけ載せています。
+  </div>
+  <button class="btn" id="c-startBtn">診断スタート</button>
+  <button class="btn ghost" id="c-toTop1">← 診断一覧にもどる</button>
+</section>
+
+<section id="c-s-q" class="screen">
+  <div class="pnum" id="c-pnum"></div>
+  <div class="prog"><i id="c-pbar"></i></div>
+  <div class="q">お子さんに一番当てはまるものは？</div>
+  <div class="hint">1つだけ選んでください(なければ「この中にない」)</div>
+  <div id="c-opts"></div>
+  <div class="nav">
+    <button class="btn ghost" id="c-backBtn" style="flex:1">もどる</button>
+    <button class="btn" id="c-nextBtn" style="flex:2">つぎへ</button>
+  </div>
+</section>
+
+<section id="c-s-load" class="screen">
+  <div class="loading"><div class="spin">🔎</div><p style="margin-top:14px;font-weight:700">有名人を探しています…</p></div>
+</section>
+
+<section id="c-s-res" class="screen">
+  <div class="rh"><span class="badge">診断結果</span><h2 id="c-rtitle"></h2></div>
+  <div id="c-rtop"></div>
+  <div class="msg">「親の声掛け」は、毎日X・スレッズで投稿中。コメントも待ってる♪
+    <a href="https://x.com/tennissun3" target="_blank" rel="noopener"><button class="btn" style="margin-top:12px">天(てん)のXで続きを見る</button></a></div>
+    <div id="c-rlist"></div>
+  <div id="c-rother"></div>
+  <div class="cta">
+    <button class="btn ghost" id="c-againBtn">もう一度やる</button>
+    <button class="btn ghost" id="c-toTop2" style="margin-top:6px">ほかの診断を見る</button>
+  </div>
+  <div class="note">この診断は遊びです。有名人と同じ将来になることを保証するものではありません。幼少期の話は本人や関係者の発言、記事にもとづきますが、伝え方によって細部が異なる場合があります。</div>
+</section>
+
+<div class="sticky" id="c-sticky"><a href="https://x.com/tennissun3" target="_blank" rel="noopener"><button class="btn">天(てん)のXで続きを見る</button></a></div>
+<div class="foot">© 天(てん) / 診断ツール</div>
+</div>
+</div>
+
+<script>
+(function(){
+
+/* ===== 悪い言動(24個) ===== */
+var BEH = [
+ {id:1, t:"負けると泣く"},
+ {id:2, t:"負けを認めず「もう1回!」と言う"},
+ {id:3, t:"負けそうになると「眠い」などと言って逃げる"},
+ {id:4, t:"チームメイトのミスにイライラが顔に出る"},
+ {id:5, t:"おくびょうで泣き虫"},
+ {id:6, t:"ヘリクツを言う"},
+ {id:7, t:"じっとしていられず授業の流れを止める"},
+ {id:8, t:"「なんで?」「どうして?」が止まらない"},
+ {id:9, t:"いたずらが好き"},
+ {id:10,t:"宿題をやらない"},
+ {id:11,t:"遅刻が多い"},
+ {id:12,t:"みんなと別行動したがる"},
+ {id:13,t:"掃除や当番をサボる"},
+ {id:14,t:"カッとなると手や物が出る"},
+ {id:15,t:"先生や大人の言うことに反発する"},
+ {id:16,t:"丸暗記がきらい・勉強が苦手"},
+ {id:17,t:"話し始めが遅い・口数が少ない"},
+ {id:18,t:"ゲームにのめり込む"},
+ {id:19,t:"こっそり隠れてやる"},
+ {id:20,t:"嘘をつく"},
+ {id:21,t:"家族のお財布からお金を抜く"},
+ {id:22,t:"見栄を張る・アピールしたがる"},
+ {id:23,t:"学校に行きたがらない"},
+ {id:24,t:"悔しいと自分の体をたたく"}
+];
+
+/* ===== 有名人(出どころ確認済みの話だけ) ===== */
+var C = [
+ {id:"fujii", name:"藤井聡太", job:"将棋棋士", st:[
+  {b:1, x:"小2のとき、谷川浩司九段との指導対局で引き分けを提案され、盤に突っ伏して大泣きしたと、谷川九段本人が語っています。", s:[["文春オンライン","https://bunshun.jp/articles/-/38858"],["現代ビジネス","https://gendai.media/articles/-/132197"]]},
+  {b:2, x:"子どもの頃から負けず嫌いで、年上の相手にも簡単には「参った」と言わなかったそうです(将棋教室の先生の話)。", s:[["女性自身(excite.co.jp掲載)","https://www.excite.co.jp/news/article/Jisin_2574268/"]]},
+  {b:24,x:"のちの対局でも、悔しさで太ももをたたく姿が報じられています。", s:[["文春オンライン","https://bunshun.jp/articles/-/81881"]]}
+ ]},
+ {id:"ohtani", name:"大谷翔平", job:"野球選手", st:[
+  {b:1, x:"リトル時代、全国大会の初戦で負けて泣き、集合写真では顔が腫れていたと報じられています。", s:[["日刊ゲンダイ","https://www.nikkan-gendai.com/articles/view/sports/319846"]]},
+  {b:4, x:"少年野球のころ、味方のエラーにマウンドで怒ることがあったと伝えられています。", s:[["日刊ゲンダイ","https://www.nikkan-gendai.com/articles/view/sports/319846"]]}
+ ]},
+ {id:"nishikori", name:"錦織圭", job:"テニス選手", st:[
+  {b:1, x:"11歳のとき、松岡修造さんに負けて泣きながら「もう1回」と頼み、またやって負けて、また泣きました。", s:[["女性自身(jprime.jp)","https://jprime.jp/articles/-/4937"]]},
+  {b:2, x:"同じ場面で「もう1回」をお願いしています。父親も負けず嫌いは相当だったと話しています。", s:[["女性自身(jprime.jp)","https://jprime.jp/articles/-/4937"]]},
+  {b:3, x:"幼いころ、カードなどで負けそうになると「眠い」と言って席を立つことがあったそうです。", s:[["Sportiva(2020年6月1日)",""]]}
+ ]},
+ {id:"hanyu", name:"羽生結弦", job:"フィギュアスケート選手", st:[
+  {b:1, x:"幼少期の指導者・都築章一郎コーチは、とても負けず嫌いでよく泣きべそをかいていたと振り返っています。", s:[["文藝春秋『101人の輝ける日本人』",""]]}
+ ]},
+ {id:"kuroyanagi", name:"黒柳徹子", job:"タレント・女優", st:[
+  {b:7, x:"小1のころ、窓の外にちんどん屋が通るたびに手を振って呼び止め、授業が何度も止まったという話が『窓ぎわのトットちゃん』で知られています。机のふたを開け閉めし、じっとしていられなかったそうです。", s:[["『窓ぎわのトットちゃん』紹介ページ(excite.co.jp)","https://www.excite.co.jp/comic/tottochan/"]]}
+ ]},
+ {id:"edison", name:"トーマス・エジソン", job:"発明家", st:[
+  {b:8, x:"「なぜ?」を質問し続けたことで、小学校には3か月ほどしか通えなかったと伝えられています。", s:[["現代ビジネス","https://gendai.media/articles/-/70021"]]}
+ ]},
+ {id:"hiroyuki", name:"ひろゆき", job:"実業家", st:[
+  {b:10,x:"本人が、子どもの頃は宿題をまったくやらず、毎日のように先生に怒られていたと語っています。", s:[["PRESIDENT Online","https://president.jp/articles/-/59183"]]},
+  {b:11,x:"中学のころ、1学期だけで50回ほど遅刻したことがあるかもしれないと本人が話しています。友人も、遅刻の常習犯だったと話しています。", s:[["現代ビジネス","https://gendai.media/articles/-/169157"]]}
+ ]},
+ {id:"horie", name:"堀江貴文", job:"実業家", st:[
+  {b:12,x:"小学生のころ協調性がなく、遠足などでも一人で勝手に動いていたと本人が語っています。", s:[["ダイヤモンド・オンライン","https://diamond.jp/articles/-/278661"]]},
+  {b:13,x:"掃除や当番もサボっていたと本人が語っています。", s:[["ダイヤモンド・オンライン","https://diamond.jp/articles/-/278661"]]},
+  {b:14,x:"気に入らないことがあるとケンカになることがあったと、本人が語っています。", s:[["ダイヤモンド・オンライン","https://diamond.jp/articles/-/278661"]]}
+ ]},
+ {id:"umehara", name:"梅原大吾(ウメハラ)", job:"プロゲーマー", st:[
+  {b:18,x:"11歳で対戦ゲームに出会い、14歳ごろからは毎日のようにゲームセンターに通いました。", s:[["Forbes JAPAN","https://forbesjapan.com/articles/detail/63946"]]}
+ ]},
+ {id:"keisuke", name:"本田圭佑", job:"サッカー選手", st:[
+  {b:22,x:"近所の人に見てもらうため、あえて家の前で宿題をしていたという話が報じられています(なお、親族は実際は穏やかで真面目だったとも話しています)。", s:[["日刊ゲンダイ","https://www.nikkan-gendai.com/"]]}
+ ]},
+ {id:"kotake", name:"こたけ正義感", job:"お笑い芸人", st:[
+  {b:6, x:"昔から屁理屈ばかり言っていて、中3ごろにお母さんから「屁理屈ばかり言うなら弁護士になれば?」と言われたそうです。", s:[["HugKum","https://hugkum.sho.jp/791822"]]},
+  {b:16,x:"兄弟3人とも勉強がとても苦手だったと本人が話しています。", s:[["HugKum","https://hugkum.sho.jp/791822"]]}
+ ]},
+ {id:"takeshi", name:"ビートたけし(北野武)", job:"芸人・映画監督", st:[
+  {b:19,x:"勉強させたい母に野球を禁じられ、グローブを庭の銀杏の木の下に埋めて隠し、使うときだけ掘り出していました。ある日、掘ったらグローブではなく参考書が出てきたそうです。", s:[["Number(文藝春秋)","https://number.bunshun.jp/premier/articles/12515"]]}
+ ]},
+ {id:"nakano", name:"中野信子", job:"脳科学者", st:[
+  {b:20,x:"小学校低学年のころから小さな嘘をつく癖があったと、本人が書いています。", s:[["文春オンライン","https://bunshun.jp/articles/-/39860"]]},
+  {b:21,x:"小学校低学年のとき、祖母の財布から5円玉を抜き取り、「落ちていたよ」と差し出して祖母に喜ばれたのが最も古い記憶だと、本人が書いています。", s:[["文春オンライン","https://bunshun.jp/articles/-/39860"]]}
+ ]},
+ {id:"einstein", name:"アルベルト・アインシュタイン", job:"物理学者", st:[
+  {b:14,x:"5歳のころ、家庭教師のやり方が気に入らず、椅子を投げつけたと伝えられています。", s:[["Gizmodo Japan","https://www.gizmodo.jp/article/post_9994/"]]},
+  {b:15,x:"権威的な先生のスタイルに我慢できず、反抗的な態度をとっていたと伝えられています。", s:[["Gizmodo Japan","https://www.gizmodo.jp/article/post_9994/"],["カラパイア","https://karapaia.com/archives/515327.html"]]},
+  {b:16,x:"暗記中心の教育をきらっていました。", s:[["カラパイア","https://karapaia.com/archives/515327.html"]]},
+  {b:17,x:"話し始めが遅く、両親が医者に相談したほどだったそうです。", s:[["TIME","https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936745,00.html"]]}
+ ]},
+ {id:"ryoma", name:"坂本龍馬", job:"幕末の志士", st:[
+  {b:5, x:"子どもの頃は気が弱く自信がなく、泣き虫だったと伝えられています。", s:[["CommonWealth Magazine(台湾)","https://www.cw.com.tw/index.php/article/5027342"]]},
+  {b:16,x:"勉強は苦手で、12歳で入った塾も長続きしなかったそうです。", s:[["アゴラ(八幡和郎)","https://agora-web.jp/?p=265372"]]}
+ ]},
+ {id:"soichiro", name:"本田宗一郎", job:"ホンダ創業者", st:[
+  {b:9, x:"いたずら小僧で、小学校の職員室に忍びこんで金魚ばちから金魚を引き上げたという話が残っています。", s:[["東洋経済オンライン","https://toyokeizai.net/articles/-/784143"]]},
+  {b:16,x:"学校の勉強にはあまり興味を持たず、ものづくりに夢中でした。", s:[["Wikipedia(英語版)","https://en.wikipedia.org/wiki/Soichiro_Honda"]]}
+ ]},
+ {id:"obata", name:"小幡和輝", job:"起業家", st:[
+  {b:23,x:"小2から中3まで約8年間、ほぼ不登校でした。理由は「なんとなく居心地が悪い」「牛乳が苦手」と、うまく言葉にできなかったと本人が語っています。", s:[["HugKum","https://hugkum.sho.jp/?p=285670"]]},
+  {b:18,x:"小2で不登校になってからゲームにハマり、ゲームのおかげで友達ができたと本人が語っています。", s:[["HugKum","https://hugkum.sho.jp/365727"]]}
+ ]},
+ {id:"tanazono", name:"棚園正一", job:"漫画家", st:[
+  {b:23,x:"先生にたたかれたことをきっかけに、9年間不登校だったと本人が語っています。絵を描くことが好きでした。", s:[["HugKum","https://hugkum.sho.jp/740005"]]}
+ ]},
+ {id:"sunama", name:"砂間敬太", job:"競泳選手(東京五輪出場)", st:[
+  {b:23,x:"小4から中3までの6年間、ほとんど学校に行きませんでした。スイミングに行けば年齢の違う仲間がいて、気が楽だったと語っています。", s:[["東洋経済オンライン","https://toyokeizai.net/articles/-/458945"]]}
+ ]}
+,
+ {id:"fukuhara", name:"福原愛", job:"卓球選手", st:[
+  {b:1, x:"小学校に上がる前から、練習でうまくいかないと悔しがって半べそをかいていたと報じられています。", s:[["Number(文藝春秋)","https://number.bunshun.jp/premier/articles/13820"]]},
+  {b:5, x:"11歳でナショナルチームに入った頃は自信がなく、つらいことがあると隠れて泣くだけだったと本人が書いています。", s:[["遠見・天下(台湾)掲載の自著抜粋","https://www.cw.com.tw/article/5098765"]]}
+ ]},
+ {id:"gates", name:"ビル・ゲイツ", job:"マイクロソフト創業者", st:[
+  {b:15,x:"自伝で、自分は多動で反抗的、気性の荒い子どもだったと振り返っています。プレスクール2年目には、校長から攻撃的で反抗的な子と評されたそうです。", s:[["Business Insider Japan","https://www.businessinsider.jp/article/2502-bill-gates-school-grades-memoir/"]]}
+ ]},
+ {id:"kubo", name:"久保建英", job:"サッカー選手", st:[
+  {b:1, x:"大人になってからの話ですが、20歳で出た東京五輪の3位決定戦で負けたあと、ピッチに座り込んで号泣しました。", s:[["現代ビジネス","https://gendai.media/articles/-/86272"]]}
+ ]},
+ {id:"jobs", name:"スティーブ・ジョブズ", job:"Apple創業者", st:[
+  {b:9, x:"高校生のころ、友人のウォズニアックと、卒業式で屋根から垂れ幕を吊るすいたずらをたくらみました(失敗したそうです)。", s:[["Gizmodo Japan","https://www.gizmodo.jp/article/post_5776/"]]},
+  {b:23,x:"いじめられて学校に行きたがらなくなり、転校したと紹介されています。", s:[["日経ビジネス電子版(BOOKPLUS)","https://bookplus.nikkei.com/atcl/column/031900674/063000019/"]]}
+ ]},
+ {id:"kawasaki", name:"川崎宗則", job:"野球選手", st:[
+  {b:12,x:"幼いころは、みんなで野球をするより、1人で壁当てや素振りをするほうが楽しかったと本人が振り返っています。", s:[["Number(文藝春秋)","https://number.bunshun.jp/articles/-/830609"]]}
+ ]},
+ {id:"ronaldo", name:"クリスティアーノ・ロナウド", job:"サッカー選手", st:[
+  {b:1, x:"子どものころ、負けるのが大嫌いで、試合に負けるとよく泣いたそうです。チームメイトからは「泣き虫」とあだ名をつけられました。", s:[["mykhel","https://www.mykhel.com/football/cristiano-ronaldo-was-named-crybaby-in-childhood-reveals-his-hatred-as-a-kid-338799.html"],["The Star","https://www.thestar.com.my/sport/football/2017/03/28/ronaldo-nicknamed-cry-baby-by-childhood-team-mates"]]}
+ ]},
+ {id:"messi", name:"リオネル・メッシ", job:"サッカー選手", st:[
+  {b:2, x:"小さいころ、空き地で年上の兄たちと遊んで負けると、勝つまでやめなかったと、お父さんの話として紹介されています。本人も「小さなころから負けるのは大嫌いだった」と認めています。", s:[["Number(文藝春秋)","https://number.bunshun.jp/articles/-/851122"]]}
+ ]},
+ {id:"kobayashi", name:"小林悠", job:"サッカー選手", st:[
+  {b:1, x:"小さいころから、練習のミニゲームで負けても泣いてしまう「すぐ泣くキャラ」だったそうです。", s:[["フットボールチャンネル","https://www.footballchannel.jp/2016/03/26/post144589/3/"]]}
+ ]},
+ {id:"miyazato", name:"宮里優作", job:"プロゴルファー", st:[
+  {b:1, x:"子どものころは、負けん気が強い泣き虫の少年だったと紹介されています。", s:[["琉球新報","https://ryukyushimpo.jp/column/entry-636730.html"]]},
+  {b:5, x:"同じ記事で、負けん気が強い一方、泣き虫な少年だったと書かれています。", s:[["琉球新報","https://ryukyushimpo.jp/column/entry-636730.html"]]}
+ ]},
+ {id:"asada", name:"浅田真央", job:"フィギュアスケーター", st:[
+  {b:1, x:"小さいころ、姉の舞さんに負けて悔しくて、ごはんを食べず口もきかなくなったと、姉の舞さんが話しています。", s:[["Number(文藝春秋)","https://number.bunshun.jp/articles/-/826702"]]}
+ ]},
+ {id:"inamori", name:"稲盛和夫", job:"京セラ創業者", st:[
+  {b:23,x:"小学校の入学のとき、泣きながらお母さんを追いかけて、学校に行きたがらなかったと紹介されています。", s:[["リクルートワークス研究所(PDF)","https://www.works-i.com:443/research/others/item/150629_rekishi04.pdf"]]},
+  {b:16,x:"小学生のころは、勉強に身が入らず、ガキ大将だったと紹介されています。", s:[["東洋経済オンライン","https://toyokeizai.net/articles/-/615449"]]}
+ ]},
+ {id:"churchill", name:"ウィンストン・チャーチル", job:"イギリスの元首相", st:[
+  {b:6, x:"入学初日、ラテン語の授業で「そんなものは使わない」と言い返したという、屁理屈のようなやりとりが伝えられています。", s:[["Winston Churchill(公式)","https://winstonchurchill.org/?p=5077"]]}
+ ]},
+ {id:"hamada", name:"浜田雅功", job:"お笑い芸人", st:[
+  {b:12,x:"小学1〜2年のころ、ランドセルを使わずリュックで通い、校門が開いていても乗り越えて入っていたと、松本人志さんが話しています。", s:[["デイリースポーツ","https://www.daily.co.jp/gossip/2022/04/01/0015185347.shtml"]]}
+ ]},
+ {id:"sanma", name:"明石家さんま", job:"お笑いタレント", st:[
+  {b:22,x:"子どものころ、親戚が集まる夏の席で芸能人のものまねを披露し、兄より注目されるのが好きで、親戚を笑わせる工夫を毎日していたそうです。", s:[["文春オンライン","https://bunshun.jp/articles/-/41736"]]}
+ ]},
+ {id:"son", name:"孫正義", job:"ソフトバンク創業者", st:[
+  {b:5, x:"子どものころ、暗いトンネルが怖くて、泣きながら走って抜けたという話が紹介されています。", s:[["ITmedia","https://www.itmedia.co.jp/business/spv/2405/24/news007.html"]]}
+ ]},
+ {id:"musk", name:"イーロン・マスク", job:"起業家", st:[
+  {b:12,x:"子どものころは内向的な本の虫で、パーティーでも、みんなと離れて別の部屋で1人で本を読んでいたそうです。", s:[["日経ビジネス電子版(BOOKPLUS)","https://bookplus.nikkei.com/atcl/column/031900674/063000019/"]]}
+ ]},
+ {id:"yamanaka", name:"山中伸弥", job:"ノーベル賞学者", st:[
+  {b:9, x:"子どものころ、雑誌の付録で見た実験をまねしてこたつ台に火をつけてしまい、叱られたそうです(危ないので真似しないでね)。", s:[["現代ビジネス","https://gendai.media/articles/-/88346"]]}
+ ]},
+ {id:"darwin", name:"チャールズ・ダーウィン", job:"進化論の生物学者", st:[
+  {b:16,x:"学校の勉強は退屈で、覚えたラテン語の詩も2日たたないうちに忘れてしまったそうです。お父さんは、鉄砲や犬やネズミ捕りにしか関心がないと嘆いたと伝えられています。", s:[["アメリカ自然史博物館","https://www.amnh.org/exhibitions/darwin/young-naturalist"],["PRESIDENT Online","https://president.jp/articles/-/12117"]]}
+ ]},
+ {id:"hachimura", name:"八村塁", job:"バスケットボール選手", st:[
+  {b:4, x:"中学生のころ、チームメイトが簡単なシュートを外すと、きつい口調で叱っていたそうです。", s:[["文春オンライン","https://bunshun.jp/articles/-/14917?page=2"]]}
+ ]},
+ {id:"fukuzawa", name:"福沢諭吉", job:"慶應義塾の創立者", st:[
+  {b:9, x:"12歳のころ、こっそり神様の名前が書かれたお札を踏んでみて、何も起きないので「バチなんてあたらない」と思ったという話が紹介されています。", s:[["現代ビジネス","https://gendai.media/articles/-/134478"]]}
+ ]},
+ {id:"kawaei", name:"川栄李奈", job:"女優", st:[
+  {b:20,x:"小学生のとき、妹がほしくて、2年間ほど親友に「妹がいる」と嘘をつき続けたと本人が話しています。", s:[["デイリースポーツ","https://www.daily.co.jp/gossip/2017/11/28/0010770781.shtml"]]}
+ ]}
+];
+
+/* ===== ロジック ===== */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function makeQuestions(){var s=shuffle(BEH).slice(0,16),q=[];for(var i=0;i<s.length;i+=4){q.push(s.slice(i,i+4))}return q}
+function score(selected){ // selected: {id:true}
+  var res=[];
+  C.forEach(function(c){
+    var m=c.st.filter(function(s){return selected[s.b]});
+    res.push({c:c,m:m,n:m.length});
+  });
+  return res;
+}
+/* 知名度ランク(だいたい): 1=超有名 2=有名 3=それ以外。同じ順位のときは数字が小さい人が先 */
+var FAME={ohtani:1,fujii:1,ronaldo:1,messi:1,jobs:1,einstein:1,takeshi:1,gates:1,kuroyanagi:1,edison:1,hanyu:1,sanma:1,musk:1,ryoma:1,churchill:1,asada:1,nishikori:1,horie:1,hiroyuki:1,keisuke:1,
+ kubo:2,fukuhara:2,son:2,inamori:2,nakano:2,soichiro:2,darwin:2,fukuzawa:2,hamada:2,kawaei:2,hachimura:2,yamanaka:2,umehara:2,kotake:2};
+var FOREIGN={ronaldo:1,messi:1,jobs:1,einstein:1,gates:1,edison:1,musk:1,churchill:1,darwin:1};
+function jp(c){return FOREIGN[c.id]?1:0}
+function fame(c){return FAME[c.id]||3}
+function rank(selected){
+  var r=score(selected);
+  var hit=shuffle(r.filter(function(x){return x.n>0})).sort(function(a,b){return b.n-a.n||fame(a.c)-fame(b.c)||jp(a.c)-jp(b.c)});
+  var miss=r.filter(function(x){return x.n===0});
+  return {hit:hit,miss:miss};
+}
+
+/* ===== 画面 ===== */
+var Q=[],qi=0,picked={},noneFlag=[];
+function $(id){return document.getElementById(id)}
+function show(id){var a=document.getElementById("cw").querySelectorAll(".screen");for(var i=0;i<a.length;i++)a[i].classList.remove("on");$(id).classList.add("on");$("c-sticky").classList.toggle("on",id==="c-s-res");window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function start(){Q=makeQuestions();qi=0;picked={};noneFlag=[];renderQ();show("c-s-q")}
+function renderQ(){
+  var items=shuffle(Q[qi]);
+  $("c-pnum").textContent=(qi+1)+" / "+Q.length;
+  $("c-pbar").style.width=((qi)/Q.length*100)+"%";
+  var h="";
+  items.forEach(function(b){
+    h+='<div class="opt'+(picked[b.id]?' sel':'')+'" data-id="'+b.id+'"><div class="box">'+(picked[b.id]?'✓':'')+'</div><div>'+esc(b.t)+'</div></div>';
+  });
+  h+='<div class="opt none'+(noneFlag[qi]?' sel':'')+'" data-none="1"><div class="box">'+(noneFlag[qi]?'✓':'')+'</div><div>この中にない</div></div>';
+  $("c-opts").innerHTML=h;
+  $("c-nextBtn").textContent=(qi===Q.length-1)?"結果を見る":"つぎへ";
+  $("c-backBtn").style.visibility=(qi===0)?"hidden":"visible";
+  updNext();
+}
+function updNext(){
+  var any=!!noneFlag[qi];
+  Q[qi].forEach(function(b){if(picked[b.id])any=true});
+  $("c-nextBtn").disabled=!any;
+}
+function onOpt(e){
+  var el=e.target.closest(".opt");if(!el)return;
+  Q[qi].forEach(function(b){delete picked[b.id]});
+  noneFlag[qi]=false;
+  if(el.getAttribute("data-none")){noneFlag[qi]=true}
+  else{picked[+el.getAttribute("data-id")]=true}
+  var els=$("c-opts").querySelectorAll(".opt");
+  for(var i=0;i<els.length;i++){
+    var n=els[i],on;
+    if(n.getAttribute("data-none"))on=!!noneFlag[qi];else on=!!picked[+n.getAttribute("data-id")];
+    n.classList.toggle("sel",on);n.querySelector(".box").textContent=on?"✓":"";
+  }
+  updNext();
+}
+function next(){
+  if(qi<Q.length-1){qi++;renderQ();window.scrollTo(0,0)}else{finish()}
+}
+function back(){if(qi>0){qi--;renderQ();window.scrollTo(0,0)}}
+
+function finish(){
+  $("c-pbar").style.width="100%";
+  show("c-s-load");
+  setTimeout(function(){renderResult();show("c-s-res");confetti()},1400);
+}
+function cardHtml(x,rk,i,top){
+  var size=20+x.n*6; if(size>44)size=44;
+  var h='<div class="celeb'+(top?' top':' fold')+'" style="animation-delay:'+(i*0.25)+'s">';
+  if(top)h+='<div class="crown">👑</div>';
+  h+='<div class="rank">'+rk+'位</div>';
+  h+='<div class="cname" style="font-size:'+size+'px">'+esc(x.c.name)+'<span class="cnt">'+x.n+'個一致</span></div>';
+  h+='<div class="cjob">'+esc(x.c.job)+'</div><div class="tap">タップで幼少期の話を見る</div>';
+  x.m.forEach(function(s){
+    var beh=BEH.filter(function(b){return b.id===s.b})[0];
+    h+='<div class="story"><b>「'+esc(beh.t)+"」"+'</b>'+esc(s.x);
+    h+='<div class="src">出典: ';
+    h+=s.s.map(function(z){return z[1]?'<a href="'+esc(z[1])+'" target="_blank" rel="noopener">'+esc(z[0])+'</a>':esc(z[0])}).join(" / ");
+    h+='</div></div>';
+  });
+  return h+'</div>';
+}
+function renderResult(){
+  var r=rank(picked),hit=r.hit;
+  $("c-rother").innerHTML="";
+  if(!hit.length){
+    $("c-rtitle").textContent="今回は当てはまる有名人がいなかったよ";
+    $("c-rtop").innerHTML="";$("c-rlist").innerHTML='<div class="note" style="margin-top:0">どの言動にも当てはまらなかったので、有名人は出なかったよ。もう一度、気になる言動を選んでみてね。</div>';
+    return;
+  }
+  $("c-rtitle").innerHTML='この言動、普通は悪いと思うよね。<br>でも<span class="ky">「親の声掛け」</span>しだいで、<br><span class="nm">「'+esc(hit[0].c.name)+'」</span><br>の未来もあるよ';
+  var rk=[],i;
+  for(i=0;i<hit.length;i++){rk.push(i>0&&hit[i].n===hit[i-1].n?rk[i-1]:i+1)}
+  $("c-rtop").innerHTML=cardHtml(hit[0],rk[0],0,true);
+  var h="";
+  for(i=1;i<Math.min(3,hit.length);i++)h+=cardHtml(hit[i],rk[i],i,false);
+  if(hit.length>3){
+    h+='<button class="btn ghost" id="c-moreBtn" style="margin-top:4px">ほかにも'+(hit.length-3)+'人いるよ(タップで開く)</button><div id="c-moreBox" style="display:none;margin-top:12px">';
+    for(i=3;i<hit.length;i++)h+=cardHtml(hit[i],rk[i],0,false);
+    h+='</div>';
+  }
+  $("c-rlist").innerHTML=h;
+  var mb=$("c-moreBtn");
+  if(mb)mb.addEventListener("click",function(){var bx=$("c-moreBox");var op=bx.style.display==="none";bx.style.display=op?"block":"none";mb.textContent=op?"閉じる":"ほかにも"+(hit.length-3)+"人いるよ(タップで開く)"});
+}
+function confetti(){
+  var em=["🎉","⭐","✨","🧡","🎊"];
+  for(var i=0;i<22;i++){(function(i){setTimeout(function(){
+    var d=document.createElement("div");d.className="conf";d.textContent=em[i%em.length];
+    d.style.left=(Math.random()*92)+"vw";d.style.animationDuration=(2.2+Math.random()*1.8)+"s";
+    document.body.appendChild(d);setTimeout(function(){d.remove()},4200);
+  },i*90)})(i)}
+}
+
+{
+  $("c-startBtn").addEventListener("click",start);
+  $("c-opts").addEventListener("click",onOpt);
+  $("c-nextBtn").addEventListener("click",next);
+  $("c-backBtn").addEventListener("click",back);
+  $("c-rlist").addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".celeb");if(c)c.classList.toggle("fold")});
+  $("c-againBtn").addEventListener("click",function(){show("c-s-start")});
+}
+window.celebReset=function(){show("c-s-start")};
+
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -298,13 +758,28 @@
       ]}
   ];
 
+  /* ===== 診断メニュー（診断を増やすときは、ここに1つ足すだけ） =====
+     key: URLの #以降（Xの投稿から直接この診断に飛ばせる）
+     screen: この画面内で始める診断 / url: 別ページの診断（空欄なら「準備中」表示） */
+  var ENTRIES = [
+    { key:"celeb", icon:"🌟", c1:"#ff8a1f", c4:"#d45f00", c2:"#ffe3c2", c3:"#fff4e6", title:"子どもの悪い言動は\nどの有名人タイプ？", desc:"悪い言動から、同じ子どもだった有名人がわかる", meta:"4問・約1分", screen:"celeb", isNew:true },
+    { key:"voice", icon:"💬", c1:"#17a58a", c4:"#0d7a66", c2:"#c9f0e7", c3:"#eefaf6", title:"学校に行きたくないと言う子の\n親の声かけタイプ診断", desc:"声かけのクセと、次に試せる一言がわかる", meta:"6問・約1分", screen:"intro" }
+  ];
+
   /* ===== DOM ===== */
   var $ = function(id){ return document.getElementById(id); };
-  var screens = { intro:$("s-intro"), quiz:$("s-quiz"), result:$("s-result") };
+  var screens = { top:$("s-top"), intro:$("s-intro"), quiz:$("s-quiz"), result:$("s-result") };
 
   var idx = 0, answers = [], locked = false;
 
+  var cw = document.getElementById("cw"), appEl = document.getElementById("app");
   function show(name){
+    if (name === "celeb"){
+      appEl.style.display = "none"; cw.classList.add("on");
+      if (window.celebReset) window.celebReset();
+      window.scrollTo(0,0); return;
+    }
+    cw.classList.remove("on"); appEl.style.display = "";
     for (var k in screens){ screens[k].classList.remove("active"); }
     void screens[name].offsetWidth; // アニメ再起動
     screens[name].classList.add("active");
@@ -436,6 +911,43 @@
     setTimeout(function(){ box.innerHTML = ""; }, 6000);
   }
 
+  /* ===== トップ ===== */
+  function renderTop(){
+    var box = $("entries"); box.innerHTML = "";
+    ENTRIES.forEach(function(e){
+      var live = e.screen || e.url;
+      var el = document.createElement(e.url ? "a" : "button");
+      el.className = "entry" + (live ? "" : " soon");
+      if (e.url){ el.href = e.url; }
+      else { el.type = "button"; }
+      el.innerHTML = '<div class="e-top"><div class="e-ico"></div><div class="e-title"></div></div><div class="e-desc"></div><span class="e-meta"></span>';
+      el.style.setProperty("--ec1", e.c1||"#ff8a1f"); el.style.setProperty("--ec2", e.c2||"#ffe3c2"); el.style.setProperty("--ec4", e.c4||e.c1||"#d45f00"); el.style.setProperty("--ec3", e.c3||"#fff");
+      el.querySelector(".e-ico").textContent = e.icon;
+      if (e.isNew){ var nb=document.createElement("span"); nb.className="e-new"; nb.textContent="NEW"; el.appendChild(nb); }
+      el.querySelector(".e-title").innerHTML = e.title.replace(/</g,"&lt;").replace(/\n/g,"<br>");
+      el.querySelector(".e-desc").textContent = e.desc;
+      el.querySelector(".e-meta").textContent = live ? e.meta : "もうすぐ公開";
+      if (e.screen){ el.addEventListener("click", function(){ go(e); }); }
+      box.appendChild(el);
+    });
+  }
+  function go(e){
+    try{ history.replaceState(null,"","#"+e.key); }catch(_){ }
+    idx = 0; answers = [];
+    show(e.screen);
+  }
+  function goTop(){
+    try{ history.replaceState(null,"",location.pathname+location.search); }catch(_){ }
+    show("top");
+  }
+  function routeFromHash(){
+    var k = (location.hash||"").replace("#","");
+    for (var i=0;i<ENTRIES.length;i++){
+      if (ENTRIES[i].key===k && ENTRIES[i].screen){ show(ENTRIES[i].screen); return; }
+    }
+    show("top");
+  }
+
   /* ===== イベント ===== */
   $("startBtn").addEventListener("click", function(){
     idx = 0; answers = [];
@@ -446,6 +958,12 @@
     idx = 0; answers = [];
     show("intro");
   });
+  $("toTop1").addEventListener("click", goTop);
+  $("toTop2").addEventListener("click", goTop);
+  document.getElementById("c-toTop1").addEventListener("click", goTop);
+  document.getElementById("c-toTop2").addEventListener("click", goTop);
+  renderTop();
+  routeFromHash();
 })();
 </script>
 </body>
