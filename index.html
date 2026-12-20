@@ -156,8 +156,56 @@
   .entry .e-ico{width:56px;height:56px;border-radius:18px;background:var(--ec2);display:flex;align-items:center;justify-content:center;font-size:2rem;flex:none}
   .entry .e-title{color:var(--ec4,var(--ec1))}
   .entry .e-meta{background:var(--ec1);color:#fff}
+  .entry .e-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .entry .e-tags span{font-size:.72rem;font-weight:800;color:var(--ec4,var(--ec1));background:#fff;border:2px solid var(--ec2);border-radius:999px;padding:1px 10px}
   .entry.soon{opacity:.55;cursor:default;box-shadow:none;border-style:dashed}
   .btn-back{background:transparent;color:var(--ink-s);font-weight:700;font-size:.9rem;padding:10px;text-decoration:underline;margin-top:6px}
+
+  /* ---------- friends (天のオススメ) ---------- */
+  .fr{gap:14px}
+  .fr .fr-head{text-align:center}
+  .fr h1{font-size:1.55rem;line-height:1.35;margin:6px 0 4px;color:#6d28d9}
+  .fr .lead{margin:0;font-size:.92rem;color:var(--ink)}
+  .fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  .fr-g{font:inherit;color:var(--ink);text-align:center;cursor:pointer;
+    background:linear-gradient(180deg,var(--gl) 0%,#fff 80%);border:3px solid var(--gc);border-radius:20px;
+    padding:14px 8px 12px;box-shadow:0 5px 0 var(--gs);display:flex;flex-direction:column;align-items:center;gap:4px;
+    transition:transform .12s ease}
+  .fr-g:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gs)}
+  .fr-gi{width:48px;height:48px;border-radius:16px;background:var(--gs);display:flex;align-items:center;justify-content:center;font-size:1.7rem;line-height:1}
+  .fr-gn{font-weight:900;font-size:1rem;line-height:1.3;color:var(--gc);min-height:2.6em;display:flex;align-items:center}
+  .fr-gd{font-size:.74rem;color:var(--ink-s);line-height:1.4}
+  .fr-gc{display:inline-block;margin-top:2px;background:var(--gc);color:#fff;font-weight:800;font-size:.75rem;border-radius:999px;padding:1px 12px}
+  .fr-banner{display:flex;align-items:center;gap:12px;background:var(--gc);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 var(--gs)}
+  .fr-banner .fr-bi{font-size:2.2rem;line-height:1}
+  .fr-banner .fr-bt{flex:1;min-width:0}
+  .fr-banner .fr-bn{font-weight:900;font-size:1.25rem;line-height:1.3}
+  .fr-banner .fr-bd{font-size:.8rem;opacity:.95}
+  .fr-banner .fr-bc{background:#fff;color:var(--gc);font-weight:900;font-size:.85rem;border-radius:999px;padding:3px 12px;flex:none}
+  .fr-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .fr-card{background:#fff;border:2.5px solid var(--gc);border-left-width:8px;border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--gs)}
+  .fr-top{display:flex;align-items:center;gap:10px}
+  .fr-no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gc);color:#fff;font-weight:900;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+  .fr-who{flex:1;min-width:0}
+  .fr-main{font-weight:900;font-size:1.02rem;line-height:1.4;color:var(--ink);word-break:auto-phrase;text-wrap:balance}
+  .fr-sub{font-size:.76rem;font-weight:700;color:var(--gc);line-height:1.35;margin-top:2px}
+  .fr-ten{background:linear-gradient(180deg,#fff3c4 0%,#fff 90%);border-color:var(--orange);box-shadow:0 4px 0 rgba(224,106,0,.3)}
+  .fr-ten .fr-no{background:var(--orange);font-size:.8rem}
+  .fr-ten .fr-go{background:var(--orange)}
+  .fr-ten .fr-sub{color:var(--orange-d)}
+  .fr-creed{margin-top:14px;text-align:center;background:#fff;border:3px dashed var(--yellow);border-radius:20px;padding:14px 14px 12px}
+  .fr-creed-lab{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+  .fr-creed-main{margin:0;font-weight:900;font-size:1.05rem;line-height:1.7;color:var(--orange-d);word-break:auto-phrase}
+  .fr-creed-note{margin:8px 0 0;font-size:.76rem;color:var(--ink-s);line-height:1.6}
+  .fr-creed-go{display:inline-block;margin-top:12px;background:var(--orange);color:#fff;text-decoration:none;font-weight:900;font-size:.95rem;padding:11px 26px;border-radius:999px;box-shadow:0 4px 0 rgba(224,106,0,.35)}
+  .fr-creed-go:active{transform:translateY(3px);box-shadow:none}
+  .fr-ten-hero{border-width:4px;border-left-width:10px;background:linear-gradient(180deg,#ffe58a 0%,#fff6d6 55%,#fff 100%);box-shadow:0 6px 0 rgba(224,106,0,.4)}
+  .fr-ten-hero .fr-main{font-size:1.18rem;color:#c2410c}
+  .fr-ten-hero .fr-desc{font-weight:700}
+  .fr-ten-lab{display:inline-block;background:var(--orange);color:#fff;font-weight:900;font-size:.7rem;border-radius:999px;padding:1px 10px;margin-bottom:3px}
+  .fr-go{flex:none;background:#1b1b1b;color:#fff;text-decoration:none;font-weight:800;font-size:.78rem;padding:7px 13px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .fr-go:active{transform:translateY(3px);box-shadow:none}
+  .fr-desc{font-size:.82rem;color:var(--ink);margin:6px 0 0;line-height:1.6}
 /* ===== 有名人タイプ診断(#cw内だけに効く) ===== */
 #cw *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 #cw{--o:#ff8a1f;--y:#ffd23f;--bg:#fff7e6;--ink:#3a2a14;--sub:#8a6d3b;--card:#fff;--line:#ffd9a8}
@@ -230,11 +278,11 @@
 
   <!-- ===== トップページ ===== -->
   <section class="screen hub active" id="s-top">
-    <div class="badge">天(てん)の診断</div>
-    <h1>どの診断をやってみる？</h1>
-    <p class="lead">気になるものをタップしてね。<br>どれも1分くらいで終わるよ。</p>
+    <div class="badge">天(てん)のページ</div>
+    <h1>どれを見てみる？</h1>
+    <p class="lead">気になるものをタップしてね。<br>診断は、どれも1分くらいで終わるよ。</p>
     <div class="entries" id="entries"></div>
-    <div class="meta" style="font-size:.85rem;color:var(--ink-s)">診断は、これからも増えていくよ</div>
+    <div class="meta" style="font-size:.85rem;color:var(--ink-s)">これからも、増えていくよ</div>
   </section>
 
   <!-- ===== イントロ ===== -->
@@ -260,6 +308,23 @@
       <p class="q-sub" id="qSub"></p>
     </div>
     <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- ===== 天のオススメ（Xアカウント集） ===== -->
+  <section class="screen fr" id="s-friends">
+    <div class="fr-head" id="frHead">
+      <div class="badge" style="display:inline-block">天(てん)のオススメ</div>
+      <h1>その道のエキスパート<br>間違いない22人</h1>
+      <p class="lead">気になるジャンルをタップしてね。</p>
+    </div>
+    <div id="frBody"></div>
+    <div class="fr-creed">
+      <div class="fr-creed-lab">天(てん)が一番大切にしていること</div>
+      <p class="fr-creed-main">才能を探して、不登校の子を登校へ。<br>そして、未来のスターへ。<br>私は、そっちの人だよ。</p>
+      <p class="fr-creed-note">（でも、炎上すると凹む😰から、強い言葉は、なるべく出せないんだ。ごめんね。）</p>
+      <a class="fr-creed-go" href="https://x.com/tennissun3" target="_blank" rel="noopener">天(てん)のXを見る</a>
+    </div>
+    <button class="btn btn-back" id="toTop3">← 診断一覧にもどる</button>
   </section>
 
   <!-- ===== 結果 ===== -->
@@ -763,12 +828,13 @@ window.celebReset=function(){show("c-s-start")};
      screen: この画面内で始める診断 / url: 別ページの診断（空欄なら「準備中」表示） */
   var ENTRIES = [
     { key:"celeb", icon:"🌟", c1:"#ff8a1f", c4:"#d45f00", c2:"#ffe3c2", c3:"#fff4e6", title:"子どもの悪い言動は\nどの有名人タイプ？", desc:"悪い言動から、同じ子どもだった有名人がわかる", meta:"4問・約1分", screen:"celeb", isNew:true },
-    { key:"voice", icon:"💬", c1:"#17a58a", c4:"#0d7a66", c2:"#c9f0e7", c3:"#eefaf6", title:"学校に行きたくないと言う子の\n親の声かけタイプ診断", desc:"声かけのクセと、次に試せる一言がわかる", meta:"6問・約1分", screen:"intro" }
+    { key:"voice", icon:"💬", c1:"#17a58a", c4:"#0d7a66", c2:"#c9f0e7", c3:"#eefaf6", title:"学校に行きたくないと言う子の\n親の声かけタイプ診断", desc:"声かけのクセと、次に試せる一言がわかる", meta:"6問・約1分", screen:"intro" },
+    { key:"friends", icon:"🤝", c1:"#8b5cf6", c4:"#6d28d9", c2:"#e4dbff", c3:"#f4f0ff", title:"天(てん)のオススメ\nその道のエキスパート22人", desc:"間違いない人たちを、ジャンル別に紹介", meta:"22人・6ジャンル", screen:"friends", tags:["勉強・受験","転職・キャリア","子育て・発達・性教育","管理職・職場","看護・介護・IT","心・占い・引き寄せ"] }
   ];
 
   /* ===== DOM ===== */
   var $ = function(id){ return document.getElementById(id); };
-  var screens = { top:$("s-top"), intro:$("s-intro"), quiz:$("s-quiz"), result:$("s-result") };
+  var screens = { top:$("s-top"), intro:$("s-intro"), quiz:$("s-quiz"), result:$("s-result"), friends:$("s-friends") };
 
   var idx = 0, answers = [], locked = false;
 
@@ -779,6 +845,7 @@ window.celebReset=function(){show("c-s-start")};
       if (window.celebReset) window.celebReset();
       window.scrollTo(0,0); return;
     }
+    if (name === "friends"){ frGenre = null; renderFriends(); }
     cw.classList.remove("on"); appEl.style.display = "";
     for (var k in screens){ screens[k].classList.remove("active"); }
     void screens[name].offsetWidth; // アニメ再起動
@@ -926,6 +993,11 @@ window.celebReset=function(){show("c-s-start")};
       if (e.isNew){ var nb=document.createElement("span"); nb.className="e-new"; nb.textContent="NEW"; el.appendChild(nb); }
       el.querySelector(".e-title").innerHTML = e.title.replace(/</g,"&lt;").replace(/\n/g,"<br>");
       el.querySelector(".e-desc").textContent = e.desc;
+      if (e.tags){
+        var tg = document.createElement("div"); tg.className = "e-tags";
+        e.tags.forEach(function(t){ var s = document.createElement("span"); s.textContent = t; tg.appendChild(s); });
+        el.insertBefore(tg, el.querySelector(".e-meta"));
+      }
       el.querySelector(".e-meta").textContent = live ? e.meta : "もうすぐ公開";
       if (e.screen){ el.addEventListener("click", function(){ go(e); }); }
       box.appendChild(el);
@@ -962,6 +1034,119 @@ window.celebReset=function(){show("c-s-start")};
   $("toTop2").addEventListener("click", goTop);
   document.getElementById("c-toTop1").addEventListener("click", goTop);
   document.getElementById("c-toTop2").addEventListener("click", goTop);
+  /* ===== Xアカウント集 ===== */
+  var FR_GENRES = [
+    { id:"study", name:"勉強・受験", sub:"親の関わり方", gc:"#ff8a1f", gl:"#fff4e6", gs:"rgba(224,106,0,.25)", list:[
+      [1,"ポチパパ","子供が勝手に伸びる勉強術","「手のかからない優等生」に要注意。わからないと言える子を育てる心理学×コーチング","pochipapa70"],
+      [2,"黒ネコ先生","国語偏差値60を狙え！","「やればできる」が呪いになる理由。国語の丸つけNG対応と、根拠を一緒に探す関わり方","kuroneko1125914"],
+      [3,"ことは先生","自宅学習でも英語は伸ばせる","英語が苦手でもできる家庭の声かけ。問題集を増やさない、失敗時の対応を具体的に","kotoha_teacher0"],
+      [4,"ひげじぃ先生","化学の偏差値を10アップさせる！","やる気を奪う親・引き出し損ねる親の習慣。自分から勉強する子を育てる声かけ","Higegie_Chem"],
+      [5,"やまP先生","元河合塾×大学受験の大谷","職場のマネジメント力を家庭の受験サポートに。監督ではなくプロデューサーとして環境を整える","yamap_teacher"]
+    ]},
+    { id:"career", name:"転職・キャリア", sub:"", gc:"#2f7de1", gl:"#eaf3ff", gs:"rgba(47,125,225,.25)", list:[
+      [6,"シカクマ","資格×転職で年収1000万","国家資格8つ・転職4回の実体験。学歴に自信がなくても資格×戦略で環境を変える","shikakuma_job"],
+      [7,"ハルク","年収ぶち上げ転職","Fラン卒でも年収250万UP。面接テク7選と、学歴・実績ゼロからの年収アップ方法","job_change_fn"],
+      [16,"だいき","看護師転職の裏情報","精神科看護師25年・管理職18年。求人票に載らない現場のリアルと転職の裏事情","daiki00334"],
+      [18,"キャリアつばめ","ネット情報に振り回されない就活","報道畑30年。就活情報の見極めと、自分の現在地からの勝ち筋づくり","tubamearaburu"]
+    ]},
+    { id:"kids", name:"子育て・発達・性教育", sub:"", gc:"#e0488f", gl:"#fff0f7", gs:"rgba(224,72,143,.25)", list:[
+      [8,"ゆうた","発達障害30年","不登校を肯定していい。大人の転職や個人事業主と重ね、選ぶ権利の少なさに言及","yuta_yoyu"],
+      [9,"うりくん","発達途上を楽しむ親子","元教員39年。発達凸凹・不登校の子を育てるお母さんへ。関わり方と声かけで心をラクに","urikun_kosodate"],
+      [10,"柚木理恵","ゆずき式性教育","妊娠期からの愛着形成と心の成長。包括的性教育で自分で幸せに生きる力を育む","yuzuki_sexedu"]
+    ]},
+    { id:"boss", name:"管理職・職場の考え方", sub:"", gc:"#17a58a", gl:"#eefaf6", gs:"rgba(13,122,102,.25)", list:[
+      [11,"るなっち","部下に信頼される管理職術","全部背負う管理職へ。部下の本音を引き出す話し方と任せ方","runa_koui"],
+      [12,"シロクマ社長","理想の上司のつくり方","名将の言葉から「知る・任せる・決める」。隣に座って聞き、背中を押す上司","shirokuma_coach"],
+      [13,"ラッキー","自分を守る働き方","管理職経験から。「いい人」をやめて自分を守る10の言葉","lucky20170527"],
+      [14,"あつろう","職場で壊れない思考術","パワハラ・過労で壊れた経験から。職場のストレスで消耗しない考え方と対処法","atsushikzpq"]
+    ]},
+    { id:"care", name:"看護・介護・IT", sub:"現場経験者", gc:"#7c4dd8", gl:"#f4f0ff", gs:"rgba(109,40,217,.25)", list:[
+      [15,"みまも","看護師24年目のキャリア相談室","現役師長。一人で抱え込まないこと、自分を大切にすることも仕事のうち","nsmimamo"],
+      [17,"タク先生","未経験者をエンジニアに育てる専門家","文系営業出身。初心者の「困った」をわかりやすく解説する指導","taku_eng1"],
+      [19,"ひまり","未経験から始める介護職","働きながら介護福祉士一発合格。介護職の働き方・収入・キャリアを経験者目線で","sky93k"]
+    ]},
+    { id:"mind", name:"心・占い・引き寄せ", sub:"", gc:"#c2410c", gl:"#fff1ea", gs:"rgba(194,65,12,.25)", list:[
+      [20,"KAZ","妄想で引き寄せるあなたの理想","「どっちでもいい」をやめて「これがいい」を選ぶ。願って終わらず動く引き寄せ","HIMANOVA_jp"],
+      [21,"大野 香（くれたけ心理相談室）","どんな話でも寄り添う心理カウンセラー","ほっと呼吸が楽になる時間を提供します。","iqoltcnOiD8211"],
+      [22,"ヴァリアスタロット ドイラ","福岡中心のタロット占い師","不思議な目で見る、福岡中心のタロット占い。","intothenight911"]
+    ]}
+  ];
+  var FR_META = {
+    study:["📚","親の関わり方"], career:["💼","年収・就活のリアル"], kids:["🌱","発達・不登校・性教育"],
+    boss:["🧭","部下・上司との向き合い方"], care:["🩺","現場経験者の声"], mind:["🔮","心がふっと軽くなる"]
+  };
+  /* 各ジャンルの最後に入れる、天(てん)の一言。[見出し, 内容]。出どころはナレッジ(天の言葉)。 */
+  var FR_TEN = {
+    study:["偏差値45から、4か月で60へ。最下位グループから、2年で特別クラスへ。","中3の夏、偏差値45くらいだったよ。そこから4か月で、60くらいに。偏差値63くらいの進学校に入ったら、入学時は502/517の最下位グループ。2年で理系の特別クラスに入ったんだよね。塾なし、スクールなし、部活だけ。短期間で急上昇した経験から、勉強術もたまに発信してるよ。","天(てん)｜勉強術を、たまに発信"],
+    career:["学校に行くのは、将来お金を稼ぐため。ならば、先に稼ぎ方を経験させたら？","それが、不登校で苦しむ理由だったりしない？ わが家は、子どもの頃から副職修行をしてきたよ。どうすれば、子どもが親の話にくいついてくるかも、発信してるよ。","天(てん)｜毎日X・スレッズで発信中"],
+    kids:["子どもの悪い言動に、親は何を言う？ そこが分かれ道。","反抗期、不登校、悪い言動、悪い態度。変えるのは、親の言葉と行動だよ。ここが、私のいちばんの強み。他では出せない中身を、毎日X・スレッズで発信してるよ。","天(てん)｜毎日X・スレッズで発信中"],
+    boss:["正論を言っているのに、通らないのはなぜ？","部下にも、子どもにも通る「言い方」があるよ。中身は、Xで書いてるよ。","天(てん)｜毎日X・スレッズで発信中"],
+    care:["家でも日常でも効く、「ありがとう」の言い方。","言う場面と、足す一言。効いた形を、Xで出してるよ。","天(てん)｜毎日X・スレッズで発信中"],
+    mind:["子育ては一回きり。迷って当たり前。","子どもの心を引き出す話を、Xで書いているよ。","天(てん)｜毎日X・スレッズで発信中"]
+  };
+  var frGenre = null;
+  function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!==undefined) n.textContent=text; return n; }
+  function setGenreVars(n, g){ n.style.setProperty("--gc", g.gc); n.style.setProperty("--gl", g.gl); n.style.setProperty("--gs", g.gs); }
+  function renderFriends(){
+    var body = $("frBody"), back = $("toTop3");
+    body.innerHTML = "";
+    $("frHead").style.display = frGenre ? "none" : "";
+    if (!frGenre){
+      back.textContent = "← 診断一覧にもどる";
+      var grid = el("div","fr-grid");
+      FR_GENRES.forEach(function(g){
+        var b = el("button","fr-g"); b.type = "button"; setGenreVars(b, g);
+        b.appendChild(el("div","fr-gi",FR_META[g.id][0]));
+        b.appendChild(el("div","fr-gn",g.name));
+        b.appendChild(el("div","fr-gd",FR_META[g.id][1]));
+        b.appendChild(el("span","fr-gc",g.list.length+"人"));
+        b.addEventListener("click", function(){ frGenre = g.id; renderFriends(); window.scrollTo(0,0); });
+        grid.appendChild(b);
+      });
+      body.appendChild(grid);
+      return;
+    }
+    var g = FR_GENRES.filter(function(x){ return x.id===frGenre; })[0];
+    back.textContent = "← ジャンル一覧にもどる";
+    var wrap = el("div"); setGenreVars(wrap, g);
+    var bn = el("div","fr-banner");
+    bn.appendChild(el("div","fr-bi",FR_META[g.id][0]));
+    var bt = el("div","fr-bt"); bt.appendChild(el("div","fr-bn",g.name)); bt.appendChild(el("div","fr-bd",FR_META[g.id][1]));
+    bn.appendChild(bt); bn.appendChild(el("div","fr-bc",g.list.length+"人"));
+    wrap.appendChild(bn);
+    var list = el("div","fr-list");
+    g.list.forEach(function(a){
+      var card = el("div","fr-card"), top = el("div","fr-top");
+      top.appendChild(el("div","fr-no",String(a[0])));
+      var who = el("div","fr-who"); who.appendChild(el("div","fr-main",a[2]||a[1]));
+      if (a[2]) who.appendChild(el("div","fr-sub",a[1]));
+      top.appendChild(who);
+      var go = el("a","fr-go","Xで見る"); go.href = "https://x.com/"+a[4]; go.target = "_blank"; go.rel = "noopener";
+      top.appendChild(go); card.appendChild(top);
+      card.appendChild(el("div","fr-desc",a[3]));
+      list.appendChild(card);
+    });
+    var T = FR_TEN[g.id];
+    if (T){
+      var hero = (g.id === "kids");
+      var tc = el("div","fr-card fr-ten"+(hero?" fr-ten-hero":"")), tt = el("div","fr-top");
+      tt.appendChild(el("div","fr-no","天"));
+      var tw = el("div","fr-who");
+      tw.appendChild(el("span","fr-ten-lab",hero ? "天(てん)のいちばんの強み" : "天(てん)より"));
+      tw.appendChild(el("div","fr-main",T[0]));
+      tw.appendChild(el("div","fr-sub",T[2]));
+      tt.appendChild(tw);
+      var tg = el("a","fr-go","天のXで見る"); tg.href = "https://x.com/tennissun3"; tg.target = "_blank"; tg.rel = "noopener";
+      tt.appendChild(tg); tc.appendChild(tt);
+      tc.appendChild(el("div","fr-desc",T[1]));
+      list.appendChild(tc);
+    }
+    wrap.appendChild(list); body.appendChild(wrap);
+  }
+  $("toTop3").addEventListener("click", function(){
+    if (frGenre){ frGenre = null; renderFriends(); window.scrollTo(0,0); } else { goTop(); }
+  });
+  renderFriends();
   renderTop();
   routeFromHash();
 })();
